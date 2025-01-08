@@ -1,0 +1,60 @@
+---
+const jobs = [
+  {
+    title: 'Ingeniero comercial',
+    location: 'Remoto',
+    description: 'Responsable de evaluar proyectos y definir vesting'
+  },
+  {
+    title: 'Contador Auditor',
+    location: 'Remoto',
+    description: 'Responsable del cumplimiento de normativas y leyes pertinentes'
+  },
+  {
+    title: 'Desarrollador/a Full Stack',
+    location: 'Remoto',
+    description: 'Buscamos un desarrollador JavaScript, Node.js, Firebase y React.'
+  },
+  {
+    title: 'Diseñador/a UX/UI',
+    location: 'Remoto',
+    description: 'Responsable de diseñar interfaces amigables y optimizadas para nuestros usuarios.'
+  },
+  {
+    title: 'Encargado de RRSS',
+    location: 'Remoto',
+    description: 'Responsable de administrar las redes sociales.'
+  }
+];
+---
+
+<div class="space-y-6">
+  {jobs.map(job => (
+    <div class="border rounded-lg p-6 hover:border-indigo-200 transition-colors bg-white shadow-sm">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="text-xl font-semibold text-gray-900">{job.title}</h3>
+          <div class="mt-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-50 text-indigo-700">
+              <i class="ri-map-pin-line mr-2"></i>
+              {job.location}
+            </span>
+          </div>
+        </div>
+        <button class="text-indigo-600 hover:text-indigo-700">
+          <i class="ri-share-box-line text-xl"></i>
+        </button>
+      </div>
+      <p class="mt-4 text-gray-600">{job.description}</p>
+      <div class="mt-6">
+        <a
+          href={`mailto:contacto@collaboratio.cl?subject=Aplicación: ${job.title}`}
+          class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
+        >
+          <i class="ri-mail-send-line mr-2"></i>
+          Aplicar a esta posición
+        </a>
+      </div>
+    </div>
+  ))}
+</div>

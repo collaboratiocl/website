@@ -1,0 +1,17 @@
+---
+interface Props {
+  url?: string;
+}
+
+const { url = "https://pancakeswap.finance/?inputCurrency=BNB&outputCurrency=0x10b95De3C7537d615036dFA9c6409f6B029c9011" } = Astro.props;
+---
+
+<a
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+>
+  <i class="ri-coins-line"></i>
+  Comprar CL3
+</a>
