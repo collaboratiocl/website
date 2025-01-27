@@ -3,10 +3,10 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID;
 ---
 
   <!-- Google Analytics -->
-  <script type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-Q9YPP9YE79"></script>
+  <script type="text/partytown" async src={`https://www.googletagmanager.com/gtag/js?id=${gtmId}`}></script>
   <script type="text/partytown">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-Q9YPP9YE79');
+    gtag('config', gtmId);
   </script>
