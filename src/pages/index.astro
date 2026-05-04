@@ -1,15 +1,95 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
+import BookCard from '../components/BookCard.astro';
+import { ChevronRight, Globe, Sparkles } from 'lucide-react';
 ---
 
 <Layout 
-  title="Collaboratio - Iniciativa Social para el Empleo Inclusivo"
-  gtmId="G-Q9YPP9YE79"
+  title="Collaboratio - Futuro del Trabajo y Web3"
 >
   <Header />
-  <main class="flex-grow">
-    <Hero />
+  
+  <main class="relative min-h-screen bg-[#020617] overflow-hidden">
+    <!-- Fondos Decorativos con Gradientes -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-blue-900/20 to-transparent pointer-events-none"></div>
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <section class="relative max-w-7xl mx-auto px-6 pt-32 pb-20 flex flex-col items-center text-center">
+      <!-- Badge Moderno -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium mb-8 animate-fade-in">
+        <Sparkles size={14} />
+        <span>Nueva experiencia bilingüe Web3 activa</span>
+      </div>
+
+      <!-- Hero Title -->
+      <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6 leading-[1.1]">
+        Reinventando la <br/>
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">
+          Colaboración Humana
+        </span>
+      </h1>
+
+      <p class="max-w-2xl text-lg md:text-xl text-slate-400 leading-relaxed mb-12">
+        Explora una visión descentralizada del trabajo y la sociedad. 
+        Lee nuestro libro de forma secuencial y participa en la economía del token CL3.
+      </p>
+
+      <!-- Botones de Acción -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 mb-20">
+        <a href="/es/capitulo-1" class="group flex items-center gap-2 px-8 py-4 bg-white text-slate-950 rounded-full font-bold transition-all hover:bg-blue-50 hover:scale-105 active:scale-95">
+          Comenzar Lectura
+          <ChevronRight size={18} class="group-hover:translate-x-1 transition-transform" />
+        </a>
+        <div class="flex items-center gap-2 px-6 py-4 text-white font-medium hover:text-blue-400 transition-colors cursor-pointer">
+          <Globe size={18} />
+          <span>English Version</span>
+        </div>
+      </div>
+
+      <!-- Sección del Libro "Miniatura" -->
+      <div class="relative group mt-12">
+        <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl blur-2xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+        <div class="relative flex flex-col items-center">
+          <a href="/es/capitulo-1" title="Leer libro" class="block">
+            <BookCard title="El Futuro de la Colaboración" />
+          </a>
+          <span class="mt-4 text-xs text-slate-500 uppercase tracking-[0.2em] font-semibold">Click para leer el libro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Stats / Info Minimalista -->
+    <section class="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-1">
+          <span class="text-2xl font-bold text-white">BSC</span>
+          <span class="text-xs text-slate-500 uppercase tracking-wider">Network</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-2xl font-bold text-white">CL3</span>
+          <span class="text-xs text-slate-500 uppercase tracking-wider">Token Symbol</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-2xl font-bold text-white">ES/EN</span>
+          <span class="text-xs text-slate-500 uppercase tracking-wider">Bilingual</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-2xl font-bold text-white">DAO</span>
+          <span class="text-xs text-slate-500 uppercase tracking-wider">Governance</span>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>
+
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+</style>
